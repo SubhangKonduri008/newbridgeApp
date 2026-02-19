@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BridgeCheck AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>BridgeCheck AI</h1>
+            <p>Instant structural assessment & assistance</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section id="assessment-form" class="card">
+                <h2>New Assessment</h2>
+                <form id="bridgeForm">
+                    <div class="row">
+                        <div class="input-group">
+                            <label>Year Built</label>
+                            <input type="number" id="year_built" placeholder="e.g. 1985" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Year Reconstructed</label>
+                            <input type="number" id="year_reconstructed" placeholder="(Optional)">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Daily Traffic (ADT)</label>
+                        <input type="number" id="daily_traffic" placeholder="e.g. 5000" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-group">
+                            <label>Lanes</label>
+                            <input type="number" id="lanes_on" placeholder="2" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Length (m)</label>
+                            <input type="number" id="structure_length" placeholder="50" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Roadway Width (m)</label>
+                        <input type="number" id="roadway_width" placeholder="10" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="analyzeBtn">
+                        <span class="btn-text">Analyze Condition</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Result Section (Initial Hidden) -->
+            <section id="result-card" class="card hidden">
+                <div class="result-header">
+                    <h3>Assessment Complete</h3>
+                    <button class="close-btn" onclick="resetApp()">×</button>
+                </div>
+                <div class="condition-display" id="conditionDisplay">
+                    <div class="status-icon" id="statusIcon">?</div>
+                    <h2 id="conditionText">Analyzing...</h2>
+                </div>
+                <p id="recommendationText" class="recommendation"></p>
+            </section>
+
+            <!-- Authorities Section -->
+            <section class="card secondary-card">
+                <h2>Local Support</h2>
+                <p>Need to report an issue? Find local bridge authorities near you.</p>
+                <button class="btn-secondary" onclick="findAuthorities()">
+                    📍 Find Local Authorities
+                </button>
+                <div id="authoritiesResult" class="hidden auth-result">
+                    <p>Click below to search for contacts:</p>
+                    <a id="authLink" href="#" target="_blank" class="link-btn">Open Google Search</a>
+                    <p class="emergency-note">For emergencies, always dial <strong>911</strong>.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
